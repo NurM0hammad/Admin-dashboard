@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Analytics & User Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Chart.js 3 -->
+  
+</head>
+<body>
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-chart-pie"></i></div>
+        <span class="logo-text">AdminKit</span>
+      </div>
+      <div class="nav-menu">
+        <div class="nav-item active">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-chart-line"></i>
+          <span>Analytics</span>
+        </div>
+
+        <div class="nav-item">
+          <i class="fas fa-users"></i>
+          <span>User management</span>
+        </div>
+
+        
+        <div class="nav-item">
+          <i class="fas fa-calendar"></i>
+          <span>Calendar</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-file-alt"></i>
+          <span>Reports</span>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-item">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-question-circle"></i>
+          <span>Support</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- top bar -->
+      <div class="top-bar">
+        <div class="page-title">
+          <h1>Dashboard</h1>
+          <p>analytics & user management overview</p>
+        </div>
+        <div class="profile-area">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search...">
+          </div>
+          <div class="notification-badge">
+            <i class="far fa-bell"></i>
+          </div>
+          <div class="avatar">
+            JD
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 analytics cards -->
+      <div class="cards-grid">
+        <div class="stat-card">
+          <div class="stat-left">
+            <h3>Total Users</h3>
+            <div class="value">12,843</div>
+            <small style="color:#10b981;">↑ 12% this week</small>
+          </div>
+          <div class="stat-right">
+            <i class="fas fa-user-group"></i>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-left">
+            <h3>Revenue</h3>
+            <div class="value">$54,230</div>
+            <small style="color:#10b981;">↑ 8.2%</small>
+          </div>
+          <div class="stat-right">
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-left">
+            <h3>Sessions</h3>
+            <div class="value">28.5k</div>
+            <small style="color:#f97316;">↘ 3.1%</small>
+          </div>
+          <div class="stat-right">
+            <i class="fas fa-chart-simple"></i>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-left">
+            <h3>Conversion</h3>
+            <div class="value">4.6%</div>
+            <small style="color:#10b981;">↑ 1.4%</small>
+          </div>
+          <div class="stat-right">
+            <i class="fas fa-percent"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart card -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h2>Analytics overview <i class="fas fa-info-circle" style="color:#94a3b8; font-size: 0.9rem;"></i></h2>
+          <span>Last 7 days <i class="fas fa-chevron-down" style="margin-left: 6px;"></i></span>
+        </div>
+        <div class="chart-container">
+          <canvas id="analyticsChart"></canvas>
+        </div>
+      </div>
+
+      <!-- User management section -->
+      <div class="user-header">
+        <h2>User management · active (342)</h2>
+        <div class="btn-primary">
+          <i class="fas fa-plus"></i> Add new user
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar">JD</div>
+                  <div class="user-info">
+                    <h4>Jane Doe</h4>
+                    <span>@jane.doe</span>
+                  </div>
+                </div>
+              </td>
+              <td>jane.doe@company.com</td>
+              <td><span class="role-badge admin">Admin</span></td>
+              <td>
+                <div class="status"><span class="status-dot"></span> Active</div>
+              </td>
+              <td class="actions">
+                <i class="far fa-edit" title="Edit"></i>
+                <i class="far fa-trash-alt" title="Delete" style="color:#ef4444;"></i>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar" style="background:#e0f2fe; color:#0369a1;">MS</div>
+                  <div class="user-info">
+                    <h4>Michael Stone</h4>
+                    <span>@michael.s</span>
+                  </div>
+                </div>
+              </td>
+              <td>m.stone@company.com</td>
+              <td><span class="role-badge editor">Editor</span></td>
+              <td>
+                <div class="status"><span class="status-dot"></span> Active</div>
+              </td>
+              <td class="actions">
+                <i class="far fa-edit"></i>
+                <i class="far fa-trash-alt"></i>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar" style="background:#f1f5f9; color:#334155;">CW</div>
+                  <div class="user-info">
+                    <h4>Claire Williams</h4>
+                    <span>@claire.w</span>
+                  </div>
+                </div>
+              </td>
+              <td>c.williams@company.com</td>
+              <td><span class="role-badge">Viewer</span></td>
+              <td>
+                <div class="status"><span class="status-dot inactive"></span> Inactive</div>
+              </td>
+              <td class="actions">
+                <i class="far fa-edit"></i>
+                <i class="far fa-trash-alt"></i>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar" style="background:#dbeafe; color:#2563eb;">AR</div>
+                  <div class="user-info">
+                    <h4>Alex Rivera</h4>
+                    <span>@alex.r</span>
+                  </div>
+                </div>
+              </td>
+              <td>a.rivera@company.com</td>
+              <td><span class="role-badge editor">Editor</span></td>
+              <td>
+                <div class="status"><span class="status-dot"></span> Active</div>
+              </td>
+              <td class="actions">
+                <i class="far fa-edit"></i>
+                <i class="far fa-trash-alt"></i>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- subtle footer note (just for design) -->
+      <div style="margin-top: 1.5rem; text-align: right; color: #94a3b8; font-size: 0.8rem;">
+        <i class="far fa-clock"></i> Last updated 5 minutes ago
+      </div>
+    </main>
+  </div>
+
+  <!-- Chart.js initialization -->
+   <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+   <script src="js/chart.js"></script>
+   <script src="js/alert.js"></script>
+
+</body>
+</html>
